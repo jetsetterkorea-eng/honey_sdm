@@ -27,7 +27,7 @@ async function api(body, save, overrides = {}) {
 test('canonical pricing ignores client amounts and does not add studio/extras to bundle', () => {
   const quote = normalizeQuote(makeBody({ bundleStart: 1, studioStart: 1, extras: ['헬퍼비'] }), policyVersion);
   assert.equal(quote.bundleStart, 498);
-  assert.equal(quote.studioStart, 88);
+  assert.equal(quote.studioStart, 110);
   assert.equal(quote.extras.length, 1);
 });
 for (const [region, perPerson] of [['시드니', 199], ['코사무이', 169], ['모리셔스', 299]]) {
@@ -40,7 +40,7 @@ for (const [region, perPerson] of [['시드니', 199], ['코사무이', 169], ['
     assert.equal(saved.region, region);
     assert.equal(saved.hotel, '상담 시 안내');
     assert.equal(saved.bundleStart, perPerson * 2);
-    assert.equal(saved.studioStart, 88);
+    assert.equal(saved.studioStart, 110);
     assert.equal(saved.extras.length, 1);
     const row = quoteRow(saved);
     assert.equal(row[HEADERS.indexOf('여행지')], region);

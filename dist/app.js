@@ -9,7 +9,7 @@
           "모리셔스": { "bundleStart": 598, "defaultHotel": "상담 시 안내" }
         };
 
-        // Source: proposal 1, 22 studios / 26 plans, individual contract starts in KRW 10,000.
+        // Individual contract starts from the studio workbook and existing One Second plans.
         const STUDIO_CATALOG = {
   "원세컨드": {
     "start": 66,
@@ -33,79 +33,79 @@
     ]
   },
   "메이스튜디오": {
-    "start": 88,
+    "start": 110,
     "note": "",
     "plans": [
       {
         "id": "mae",
         "name": "메이스튜디오",
-        "start": 88
+        "start": 110
       }
     ]
   },
   "로렌하우스": {
-    "start": 88,
+    "start": 110,
     "note": "",
     "plans": [
       {
         "id": "lauren",
         "name": "로렌하우스",
-        "start": 88
+        "start": 110
       }
     ]
   },
   "로맨틱에비뉴": {
-    "start": 88,
+    "start": 110,
     "note": "",
     "plans": [
       {
         "id": "romantic",
         "name": "로맨틱에비뉴",
-        "start": 88
+        "start": 110
       }
     ]
   },
   "봉": {
-    "start": 88,
+    "start": 110,
     "note": "",
     "plans": [
       {
         "id": "bong",
         "name": "봉",
-        "start": 88
+        "start": 110
       }
     ]
   },
   "ST정우": {
-    "start": 88,
+    "start": 110,
     "note": "",
     "plans": [
       {
         "id": "stjungwoo",
         "name": "ST정우",
-        "start": 88
+        "start": 110
       }
     ]
   },
   "이포토에세이": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "ephoto",
         "name": "이포토에세이",
-        "start": 110
+        "start": 140
       }
     ]
   },
   "온뜰에 피움": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "ontteul",
         "name": "온뜰에 피움",
-        "start": 110
+        "start": 140
       }
     ]
   },
@@ -121,155 +121,166 @@
     ]
   },
   "용마메리미": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "yongma_am",
         "name": "용마메리미(오전)",
-        "start": 110
+        "start": null
       },
       {
         "id": "yongma_pm",
         "name": "용마메리미(오후)",
-        "start": 132
+        "start": null
       }
     ]
   },
   "헤로하우스": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "hero",
         "name": "헤로하우스",
-        "start": 110
+        "start": 140
       }
     ]
   },
   "구호": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "guho",
         "name": "구호",
-        "start": 110
+        "start": 140
       }
     ]
   },
   "실버문": {
-    "start": 110,
+    "start": 140,
     "note": "",
     "plans": [
       {
         "id": "silver",
         "name": "실버문",
-        "start": 110
+        "start": 140
       }
     ]
   },
   "가을": {
-    "start": 121,
+    "start": 150,
     "note": "",
     "plans": [
       {
         "id": "gaeul",
         "name": "가을",
-        "start": 121
+        "start": 150
       }
     ]
   },
   "뷰시엘": {
-    "start": 132,
+    "start": 160,
     "note": "",
     "plans": [
       {
         "id": "vueciel",
         "name": "뷰시엘",
-        "start": 132
+        "start": 160
       }
     ]
   },
   "탱자": {
-    "start": 132,
+    "start": 150,
     "note": "",
     "plans": [
       {
         "id": "taengja",
         "name": "탱자",
-        "start": 132
+        "start": 150
       }
     ]
   },
   "보다연희재": {
-    "start": 132,
+    "start": 160,
     "note": "",
     "plans": [
       {
         "id": "yeonhui",
         "name": "보다연희재",
-        "start": 132
+        "start": 160
       }
     ]
   },
   "라흐": {
-    "start": 132,
+    "start": 160,
     "note": "",
     "plans": [
       {
         "id": "rah",
         "name": "라흐",
-        "start": 132
+        "start": 160
       }
     ]
   },
   "라흐디메이드": {
-    "start": 132,
+    "start": 160,
     "note": "",
     "plans": [
       {
         "id": "rah_di",
         "name": "라흐디메이드",
-        "start": 132
+        "start": 160
       }
     ]
   },
   "더브라이드": {
-    "start": 154,
+    "start": 180,
     "note": "",
     "plans": [
       {
         "id": "thebride",
         "name": "더브라이드",
-        "start": 154
+        "start": 180
       }
     ]
   },
   "원규": {
-    "start": 154,
+    "start": 180,
     "note": "",
     "plans": [
       {
         "id": "wongyu_first",
         "name": "원규(첫타임)",
-        "start": 154
+        "start": null
       },
       {
         "id": "wongyu",
         "name": "원규(그 외)",
-        "start": 176
+        "start": null
       }
     ]
   },
   "에스S": {
-    "start": 154,
+    "start": 180,
     "note": "",
     "plans": [
       {
         "id": "sS",
         "name": "에스S",
-        "start": 154
+        "start": 180
+      }
+    ]
+  },
+  "ST정우 러블리": {
+    "start": 110,
+    "note": "",
+    "plans": [
+      {
+        "id": "stjungwoo_lovely",
+        "name": "ST정우 러블리",
+        "start": 110
       }
     ]
   }
@@ -431,7 +442,7 @@
           if (base === renderedStudioBase) return;
           renderedStudioBase = base;
           studioPlanSelect.replaceChildren(new Option('구성은 상담하면서 정할게요', ''));
-          item?.plans.forEach(plan => studioPlanSelect.add(new Option(plan.name + ' · ' + plan.start + '만원~', plan.id)));
+          item?.plans.forEach(plan => studioPlanSelect.add(new Option(plan.name + ' · ' + (plan.start == null ? '시간대별 판매가 상담' : plan.start + '만원~'), plan.id)));
         }
         studioPlanSelect.addEventListener('change', syncAllSelections);
 
@@ -519,30 +530,29 @@
           });
         });
 
-        const studioFilterBtns = Array.from(document.querySelectorAll("[data-studio-area]")).filter(
-          (el) => el.tagName === "BUTTON"
-        );
-        const studioItems = Array.from(document.querySelectorAll(".studio-choice[data-studio-area]"));
-        let currentStudioArea = "전체";
+        const studioFilterBtns = Array.from(document.querySelectorAll("button[data-studio-style]"));
+        const studioItems = Array.from(document.querySelectorAll(".studio-choice[data-studio-style]"));
+        let currentStudioStyle = "전체";
         function renderStudioFilter() {
           studioFilterBtns.forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.studioArea === currentStudioArea));
+            button.setAttribute('aria-pressed', String(button.dataset.studioStyle === currentStudioStyle));
           });
           studioItems.forEach(item => {
-            item.hidden = currentStudioArea !== "전체" && item.dataset.studioArea !== currentStudioArea;
+            item.hidden = currentStudioStyle !== "전체" && item.dataset.studioStyle !== currentStudioStyle;
           });
         }
         function showChosenStudio(name) {
-          const area = studioAreas.get(name);
-          if (area && currentStudioArea !== '전체' && currentStudioArea !== area) {
-            currentStudioArea = area;
+          if (!studioStyles.has(name)) return;
+          const style = studioStyles.get(name) || '전체';
+          if (style && currentStudioStyle !== '전체' && currentStudioStyle !== style) {
+            currentStudioStyle = style;
             renderStudioFilter();
           }
         }
 
         studioFilterBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
-            currentStudioArea = btn.getAttribute("data-studio-area") || "전체";
+            currentStudioStyle = btn.getAttribute("data-studio-style") || "전체";
             renderStudioFilter();
           });
         });
@@ -552,35 +562,35 @@
         const compDropdown = document.querySelector(".region-dropdown");
         const compRegionCurrent = document.getElementById("comparison-region-current");
 
-        const studioAreas = new Map(studioItems.map(item => [
-          item.querySelector('input').value, item.dataset.studioArea
+        const studioStyles = new Map(studioItems.map(item => [
+          item.querySelector('input').value, item.dataset.studioStyle
         ]));
         const pickerAreas = studioPicker.querySelector('.studio-picker-areas');
         const pickerList = studioPicker.querySelector('.studio-picker-list');
-        let browsingArea = studioAreas.values().next().value;
+        let browsingStyle = '전체';
 
-        function filterComparisonStudios(area) {
-          browsingArea = area;
+        function filterComparisonStudios(style) {
+          browsingStyle = style;
           for (const button of pickerAreas.children) {
-            button.setAttribute('aria-pressed', String(button.textContent === area));
+            button.setAttribute('aria-pressed', String(button.textContent === style));
           }
           let count = 0;
           for (const row of pickerList.children) {
-            row.hidden = studioAreas.get(row.value) !== area;
+            row.hidden = style !== '전체' && studioStyles.get(row.value) !== style;
             if (!row.hidden) count++;
           }
-          document.getElementById('studio-picker-area-name').textContent = area + ' · ' + count + '곳';
+          document.getElementById('studio-picker-area-name').textContent = style + ' · ' + count + '곳';
           pickerList.parentElement.scrollTop = 0;
         }
 
-        for (const area of new Set(studioAreas.values())) {
+        for (const { dataset: { studioStyle: style } } of studioFilterBtns) {
           const button = document.createElement('button');
           button.type = 'button';
-          button.textContent = area;
-          button.addEventListener('click', () => filterComparisonStudios(area));
+          button.textContent = style;
+          button.addEventListener('click', () => filterComparisonStudios(style));
           pickerAreas.append(button);
         }
-        const sortedNames = [...studioAreas.keys()].sort((a, b) =>
+        const sortedNames = [...studioStyles.keys()].sort((a, b) =>
           STUDIO_CATALOG[a].start - STUDIO_CATALOG[b].start || a.localeCompare(b, 'ko')
         );
         for (const name of sortedNames) {
@@ -613,14 +623,14 @@
           pickerList.append(row);
         }
         studioPicker.addEventListener('toggle', () => {
-          if (studioPicker.open) filterComparisonStudios(studioAreas.get(getStudioBase()) || browsingArea);
+          if (studioPicker.open) filterComparisonStudios((studioStyles.get(getStudioBase()) ?? browsingStyle) || '전체');
         });
         studioPicker.addEventListener('keydown', event => {
           if (event.key !== 'Escape' || !studioPicker.open) return;
           studioPicker.open = false;
           studioPicker.querySelector('summary').focus({ preventScroll: true });
         });
-        filterComparisonStudios(browsingArea);
+        filterComparisonStudios(browsingStyle);
 
         const journeyRegions = [...document.querySelectorAll('input[name="journey-region"]')];
         const comparisonRegions = [...document.querySelectorAll('input[name="comparison-region"]')];
@@ -716,10 +726,10 @@
           document.getElementById('comparison-readiness').textContent = !hasRegion
             ? '여행지를 고르면 비교 내용을 볼 수 있어요.'
             : !hasStudio ? '스튜디오를 고르면 개별 계약 시작가도 확인할 수 있어요.' : '선택한 조건이 아래 비교 내용에 반영됐어요.';
-          const area = studioAreas.get(baseStudio);
-          document.getElementById('studio-picker-value').textContent = area
-            ? area + ' · ' + studioName
-            : baseStudio === '아직 미정' ? '상담 후 결정' : studioName || '지역별 스튜디오 보기';
+          const style = studioStyles.get(baseStudio);
+          document.getElementById('studio-picker-value').textContent = style
+            ? style + ' · ' + studioName
+            : baseStudio === '아직 미정' ? '상담 후 결정' : studioName || '스타일별 스튜디오 보기';
           for (const row of pickerList.querySelectorAll('button')) {
             row.setAttribute('aria-pressed', String(row.value === baseStudio));
           }
@@ -1026,9 +1036,9 @@
             document.querySelectorAll('input[name="journey-budget"], input[name="journey-studio"]').forEach(r => {
               r.checked = false;
             });
-            currentStudioArea = '전체';
+            currentStudioStyle = '전체';
             renderStudioFilter();
-            filterComparisonStudios(studioAreas.values().next().value);
+            filterComparisonStudios('전체');
             studioPicker.open = false;
             compDropdown.open = false;
             if (formResult) formResult.hidden = true;

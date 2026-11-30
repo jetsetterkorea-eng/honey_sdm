@@ -105,16 +105,18 @@ assert.match(html, /<form\b(?=[^>]*id="consult-form")(?=[^>]*method="dialog")[^>
 // v90 explicitly authorizes sourced individual studio starts; inferred discounts remain excluded.
 const source = JSON.parse(readFileSync(resolve(root, 'docs/studio-source.json'), 'utf8'));
 const catalog = JSON.parse(app.match(/const STUDIO_CATALOG = (\{[\s\S]*?\n\});/)[1]);
+const studioFilters = [...html.matchAll(/<button[^>]*data-studio-style="([^"]+)"[^>]*>/g)].map(([, style]) => style);
+assert.deepEqual(studioFilters, ['전체', ...source.studioStyles], 'Studio filters must match the workbook styles');
 const displayedStudios = new Map(
-  [...html.matchAll(/<label class="studio-choice"[^>]*>([\s\S]*?)<\/label>/g)].map(([, row]) => [
+  [...html.matchAll(/<label class="studio-choice" data-studio-style="([^"]*)">([\s\S]*?)<\/label>/g)].map(([, style, row]) => [
     row.match(/name="journey-studio"[^>]*value="([^"]+)"/)[1],
-    Number(row.match(/class="studio-choice-price">(\d+)/)[1])
+    { price: Number(row.match(/class="studio-choice-price">(\d+)/)[1]), style: style || null }
   ])
 );
 assert.equal(Object.keys(catalog).length, source.studioCount, 'All sourced studios must be represented');
 assert.equal(displayedStudios.size, source.studioCount, 'Calculator must show each sourced studio');
 for (const studio of source.studios) {
-  assert.equal(displayedStudios.get(studio.base), studio.minimumManwon, `Calculator starting price differs from source: ${studio.base}`);
+  assert.deepEqual(displayedStudios.get(studio.base), { price: studio.minimumManwon, style: studio.style }, `Calculator starting price or style differs from source: ${studio.base}`);
   assert.deepEqual(catalog[studio.base], {
     start: studio.minimumManwon,
     note: studio.caveat || '',
