@@ -176,20 +176,58 @@
 
 #calculator .studio-layout, #calculator .studio-directory { min-width: 0; }
 #calculator .studio-filter-toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
-#calculator .studio-area-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+#calculator .studio-area-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 #calculator .studio-area-filters button {
-  min-height: 44px;
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px 10px;
   border: 1px solid #dce3ec;
-  border-radius: 999px;
+  border-radius: 12px;
   background: #fff;
   color: var(--ink-700);
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.35;
+  text-align: left;
+  word-break: keep-all;
   cursor: pointer;
 }
-#calculator .studio-area-filters button[aria-pressed="true"] { border-color: var(--primary); background: var(--surface-active); color: var(--primary); }
+#calculator .studio-filter--all { --studio-ink: #214f94; --studio-tint: #eaf1ff; }
+#calculator .studio-filter--portrait { --studio-ink: #9e3051; --studio-tint: #fcebf1; }
+#calculator .studio-filter--premium { --studio-ink: #654298; --studio-tint: #f2ecfc; }
+#calculator .studio-filter--scenes { --studio-ink: #8b4d09; --studio-tint: #fff0da; }
+#calculator .studio-filter--nature { --studio-ink: #23684b; --studio-tint: #e7f5ed; }
+#calculator .studio-filter-icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--studio-tint);
+  color: var(--studio-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#calculator .studio-area-filters button:focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: 2px;
+}
+#calculator .studio-area-filters button[aria-pressed="true"] {
+  border-color: var(--studio-ink);
+  background: var(--studio-tint);
+  color: var(--studio-ink);
+  box-shadow: inset 0 0 0 1px var(--studio-ink);
+}
+#calculator .studio-area-filters button[aria-pressed="true"] .studio-filter-icon {
+  background: var(--studio-ink);
+  color: #fff;
+}
 #calculator .studio-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #calculator .studio-choice {
   display: flex;
@@ -243,7 +281,7 @@
 @media (hover: hover) {
   #calculator :is(.budget-choice, .destination-choice, .studio-choice, .studio-alternative-choice, .extra-choice):not(:has(.choice-input:checked)):hover { border-color: #8caee2; background: #f7faff; }
   #calculator :is(.budget-choice, .destination-label, .studio-choice, .studio-alternative-choice, .extra-choice):hover :is(.choice-check, .studio-pick) { border-color: var(--primary); }
-  #calculator .studio-area-filters button:hover { background: var(--surface-active); }
+  #calculator .studio-area-filters button:hover { border-color: var(--studio-ink); background: var(--studio-tint); }
   #calculator .destination-hotels dl > div:not(.is-selected-hotel):hover { border-color: #8caee2; background: #f7faff; }
   #calculator .destination-hotels dl > div:hover .hotel-choice-check { border-color: var(--primary); }
 }
@@ -279,8 +317,9 @@
   #calculator .destination-hotels { padding-inline: 12px; }
   #calculator .destination-hotels dl > div { padding-inline: 10px; }
   #calculator .destination-hotels dt { font-size: 14px; }
-  #calculator .studio-area-filters { gap: 5px; }
-  #calculator .studio-area-filters button { flex: 1; padding-inline: 10px; white-space: nowrap; }
+  #calculator .studio-area-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #calculator .studio-area-filters .studio-filter--all { grid-column: 1 / -1; justify-self: start; }
+  #calculator .studio-area-filters button { padding-inline: 8px; }
   #calculator .studio-choice { padding: 11px 12px; gap: 8px; }
   #calculator .studio-choice-name { font-size: 13px; gap: 4px; }
   #calculator .studio-alternative-choice { padding: 12px; gap: 8px; }
@@ -297,5 +336,5 @@
   #calculator .destination-caption { font-size: 12px; }
   #calculator .studio-choices, #calculator .studio-alternatives { grid-template-columns: minmax(0, 1fr); }
   #calculator .studio-alternative-choice { min-height: 64px; }
-  #calculator .studio-area-filters button { padding-inline: 8px; font-size: 12px; }
+  #calculator .studio-area-filters button { gap: 6px; font-size: 12px; }
 }
