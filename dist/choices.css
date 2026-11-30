@@ -186,7 +186,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   max-width: 100%;
   min-height: 38px;
   padding: 6px 16px;
@@ -204,19 +203,14 @@
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
+#calculator .studio-area-filters [data-studio-style="인물 중심·자연스러움"] { --studio-selected: #8c3d55; }
+#calculator .studio-area-filters [data-studio-style="배경위주 프리미엄"] { --studio-selected: #5d447b; }
+#calculator .studio-area-filters [data-studio-style="다채로운 배경"] { --studio-selected: #825322; }
+#calculator .studio-area-filters [data-studio-style="자연·아날로그 감성"] { --studio-selected: #34614d; }
 #calculator .studio-area-filters button[aria-pressed="true"] {
-  padding-inline: 9px;
-  border-color: var(--ink-900);
-  background: var(--ink-900);
+  border-color: var(--studio-selected, var(--ink-900));
+  background: var(--studio-selected, var(--ink-900));
   color: #fff;
-}
-#calculator .studio-area-filters button[aria-pressed="true"]::before {
-  content: "";
-  flex: 0 0 9px;
-  height: 5px;
-  border: solid currentColor;
-  border-width: 0 0 1.5px 1.5px;
-  transform: translateY(-1px) rotate(-45deg);
 }
 #calculator .studio-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #calculator .studio-choice {
@@ -309,7 +303,6 @@
   #calculator .destination-hotels dt { font-size: 14px; }
   #calculator .studio-area-filters { gap: 6px; }
   #calculator .studio-area-filters button { min-height: 44px; padding-inline: 13px; }
-  #calculator .studio-area-filters button[aria-pressed="true"] { padding-inline: 6px; }
   #calculator .studio-choice { padding: 11px 12px; gap: 8px; }
   #calculator .studio-choice-name { font-size: 13px; gap: 4px; }
   #calculator .studio-alternative-choice { padding: 12px; gap: 8px; }
