@@ -172,20 +172,10 @@ footer.honeys-footer {
 </style>
 <style>
 .jetsetter-embed header.section-nav, .jetsetter-embed footer.honeys-footer { display: none; }
-.jetsetter-autoheight body { display: flow-root; padding-bottom: 0; }
-.jetsetter-autoheight .toss-floating-dock.honeys-black-dock {
-  position: static; transform: none; margin: 16px auto;
-}
-.jetsetter-viewport body { position: relative; padding-bottom: 110px; }
-.jetsetter-viewport .toss-floating-dock.honeys-black-dock {
-  position: absolute; top: var(--dock-edge); bottom: auto; left: 50%;
-  transform: translate(-50%, -100%); margin: 0;
-}
-.jetsetter-viewport .honeys-black-dock[data-offscreen] { visibility: hidden; }
+body { padding-bottom: 0; }
+.jetsetter-autoheight body { display: flow-root; }
 @media (max-width: 680px) {
-  .jetsetter-viewport .toss-floating-dock.honeys-black-dock {
-    left: 8px; width: calc(100% - 82px); transform: translateY(-100%);
-  }
+  #consult .contact-channel-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 <script id="jetsetter-embed-layout">
@@ -200,17 +190,7 @@ footer.honeys-footer {
   let observer;
   window.addEventListener('message', event => {
     if (event.source !== parent || !hosts.has(event.origin) || !document.body) return;
-    const data = event.data;
-    if (observer && data?.type === 'honeysdm:viewport' &&
-        Number.isFinite(data.top) && Number.isFinite(data.bottom)) {
-      root.classList.add('jetsetter-viewport');
-      root.style.setProperty('--dock-edge', (Math.max(0, data.bottom - 12)) + 'px');
-      document.querySelector('.honeys-black-dock').toggleAttribute('data-offscreen', data.bottom - data.top < 100);
-      window.honeysdmViewport = { top: data.top, bottom: data.bottom };
-      window.dispatchEvent(new Event('honeysdm-viewport'));
-      return;
-    }
-    if (data !== 'honeysdm:measure') return;
+    if (event.data !== 'honeysdm:measure') return;
     root.classList.add('jetsetter-embed', 'jetsetter-autoheight');
     const report = () => parent.postMessage({
       type: 'honeysdm:height', height: Math.ceil(document.body.getBoundingClientRect().height)
@@ -670,8 +650,7 @@ footer.honeys-footer {
 <div class="field">
 <label>희망 안내 방식 <span>*</span></label>
 <div aria-label="희망 안내 방식" class="contact-channel-pills" role="radiogroup">
-<label class="channel-pill"><input checked="" name="contactChannel" type="radio" value="카카오톡 견적서 우선"/>카톡으로 견적 먼저</label>
-<label class="channel-pill"><input name="contactChannel" type="radio" value="문자 일정·견적 안내"/>문자로 일정·견적</label>
+<label class="channel-pill"><input checked="" name="contactChannel" type="radio" value="문자 일정·견적 안내"/>문자로 일정·견적</label>
 <label class="channel-pill"><input name="contactChannel" type="radio" value="전화 상담"/>전화 상담</label>
 </div>
 </div>
@@ -760,7 +739,6 @@ footer.honeys-footer {
 <div class="r-faq-heading">
 <h2 id="faq-title">자주 묻는 질문</h2>
 <p class="faq-description">포함 항목과 추가 비용, 예약 전에 많이 묻는 내용을 모았어요.</p>
-<a class="faq-kakao" href="https://www.kakaocorp.com/page/service/service/KakaoTalk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.3 4.8 6.7L5.7 21l4.1-2.5 2.2.2c5.5 0 10-3.5 10-7.9S17.5 3 12 3Z"/></svg>카카오톡 문의 (임시 링크)</a>
 </div>
 <div class="faq-list">
 <details>
@@ -801,16 +779,6 @@ footer.honeys-footer {
 </section>
 </div>
 </main>
-<!-- Fixed Bottom App Bar -->
-<div aria-label="실시간 선택 구성 요약" class="toss-floating-dock honeys-black-dock" role="region">
-<div class="toss-dock-inner">
-<div class="toss-dock-copy">
-<small id="dock-sub-text">여행지 선택 전</small>
-<strong id="dock-main-text">여행지를 고르고 예상 견적을 확인해 보세요</strong>
-</div>
-<button class="toss-dock-btn" type="button" id="dock-action" aria-controls="consult-form" data-action="consult">무료 견적 상담 <span aria-hidden="true">→</span></button>
-</div>
-</div>
 <footer class="honeys-footer" aria-label="회사 정보">
 <div class="wrap">
 <div class="footer-top">
@@ -856,6 +824,6 @@ footer.honeys-footer {
 </div>
 </footer>
 <script src="lead-form.js?v=1" defer></script>
-<script src="app.js?v=jetsetter-viewport-1" defer></script>
+<script src="app.js?v=inline-consult-1" defer></script>
 </body>
 </html>

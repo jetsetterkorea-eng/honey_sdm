@@ -312,8 +312,7 @@
           if (!heading) return;
           const bounds = heading.getBoundingClientRect();
           const headerBottom = document.querySelector('.section-nav').getBoundingClientRect().bottom;
-          const dockTop = document.querySelector('.honeys-black-dock').getBoundingClientRect().top;
-          if (bounds.top >= headerBottom + 12 && bounds.bottom <= dockTop - 16) return;
+          if (bounds.top >= headerBottom + 12 && bounds.bottom <= innerHeight - 16) return;
           goToQuestion(index);
         }
 
@@ -810,10 +809,6 @@
           document.getElementById('live-calc-hint').hidden = hasRegion;
           document.getElementById('live-calc-price-note').hidden = !hasRegion;
 
-          const summary = hasRegion ? regionDisplay + ' · ' + bundleStart + '만원부터' :
-            [budget && budget !== '아직 미정' ? '총예산 ' + budget : '', hasStudio ? studioName : '',
-              extraNames.length ? '추가 항목 ' + extraNames.length + '개' : ''].filter(Boolean).join(' · ');
-          updateShortcut(summary);
           formResult.hidden = true;
         }
 
@@ -1080,7 +1075,7 @@
         }, {threshold: 0.1});
         comparisonObserver.observe(document.getElementById("comparison-filters"));
 
-        const updateShortcut = initPageNavigation(scrollBehavior);
+        initPageNavigation();
         renderStudioFilter();
         reflectSelectedHotel();
         syncAllSelections();
@@ -1116,19 +1111,12 @@
 })();
 
 // One fixed shortcut reflects the active quote. Only an explicit submit click validates the form.
-function initPageNavigation(scrollBehavior) {
+function initPageNavigation() {
   const header = document.querySelector('.section-nav');
   const menu = document.getElementById('page-menu');
   const toggle = header.querySelector('.nav-toggle');
   const links = [...menu.querySelectorAll('a[href^="#"]')];
   const navSections = links.map(link => document.querySelector(link.hash));
-  const form = document.getElementById('consult-form');
-  const dockSub = document.getElementById('dock-sub-text');
-  const dockMain = document.getElementById('dock-main-text');
-  const dockAction = document.getElementById('dock-action');
-  let summary = '';
-  let atForm = false;
-  let pointerAction = null;
   let scheduled = false;
 
   function setMenu(open) {
@@ -1149,27 +1137,7 @@ function initPageNavigation(scrollBehavior) {
 
   function update() {
     scheduled = false;
-    const view = window.honeysdmViewport;
-    const edge = view?.top ?? header.getBoundingClientRect().bottom;
-    const bottom = view?.bottom ?? innerHeight;
-    const formRect = form.getBoundingClientRect();
-    if (atForm) {
-      atForm = formRect.top < bottom && formRect.bottom > edge + 24;
-    } else {
-      atForm = formRect.top < edge + (bottom - edge) * 0.6 && formRect.bottom > edge + 80;
-    }
-    const sub = atForm ? '무료 견적 상담' : '허니문 2인 + 웨딩촬영 1회';
-    const main = atForm ? '견적을 확인한 뒤 결정하세요' : summary || '정해진 내용만 알려주세요';
-    if (dockSub.textContent !== sub) dockSub.title = dockSub.textContent = sub;
-    if (dockMain.textContent !== main) dockMain.title = dockMain.textContent = main;
-    const label = atForm ? '무료 견적 상담 신청' : summary ? '이 조건으로 견적받기' : '무료 견적 상담';
-    dockAction.dataset.action = atForm ? 'submit' : 'consult';
-    if (dockAction.dataset.label !== label) {
-      dockAction.dataset.label = label;
-      dockAction.innerHTML = label + ' <span aria-hidden="true">→</span>';
-    }
-
-    const readingLine = edge + 80;
+    const readingLine = header.getBoundingClientRect().bottom + 80;
     links.forEach((link, index) => {
       const bounds = navSections[index].getBoundingClientRect();
       if (bounds.top <= readingLine && readingLine < bounds.bottom) link.setAttribute('aria-current', 'location');
@@ -1182,24 +1150,6 @@ function initPageNavigation(scrollBehavior) {
     requestAnimationFrame(update);
   }
   addEventListener('scroll', schedule, {passive: true});
-  addEventListener('honeysdm-viewport', schedule);
   addEventListener('resize', schedule);
   new ResizeObserver(schedule).observe(document.querySelector('main'));
-  dockAction.addEventListener('pointerdown', () => { pointerAction = dockAction.dataset.action; });
-  dockAction.addEventListener('pointercancel', () => { pointerAction = null; });
-  dockAction.addEventListener('pointerleave', () => { pointerAction = null; });
-  dockAction.addEventListener('click', () => {
-    const action = pointerAction || dockAction.dataset.action;
-    pointerAction = null;
-    if (action === 'submit') {
-      form.requestSubmit();
-      return;
-    }
-    form.scrollIntoView({behavior: scrollBehavior(), block: 'start'});
-    form.querySelector('h3').focus({preventScroll: true});
-  });
-  return selection => {
-    summary = selection;
-    schedule();
-  };
 }
