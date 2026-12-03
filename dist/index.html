@@ -170,6 +170,38 @@ footer.honeys-footer {
   .honeys-footer .footer-back-top { margin-left: auto; }
 }
 </style>
+<style>
+.jetsetter-embed footer.honeys-footer { display: none; }
+.jetsetter-autoheight body { display: flow-root; padding-bottom: 0; }
+.jetsetter-autoheight .toss-floating-dock.honeys-black-dock {
+  position: static; transform: none; margin: 16px auto;
+}
+</style>
+<script id="jetsetter-embed-layout">
+(() => {
+  if (window.parent === window) return;
+  const hosts = new Set(['https://www.jetsetter.kr', 'https://jetsetter.kr']);
+  const root = document.documentElement;
+  const referrer = document.referrer && new URL(document.referrer).origin;
+  if (hosts.has(referrer) || hosts.has(location.ancestorOrigins?.[0])) {
+    root.classList.add('jetsetter-embed');
+  }
+  let observer;
+  window.addEventListener('message', event => {
+    if (event.source !== parent || !hosts.has(event.origin) ||
+        event.data !== 'honeysdm:measure' || !document.body) return;
+    root.classList.add('jetsetter-embed', 'jetsetter-autoheight');
+    const report = () => parent.postMessage({
+      type: 'honeysdm:height', height: Math.ceil(document.body.getBoundingClientRect().height)
+    }, event.origin);
+    if (!observer) {
+      observer = new ResizeObserver(report);
+      observer.observe(document.body, { box: 'border-box' });
+    }
+    report();
+  });
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
