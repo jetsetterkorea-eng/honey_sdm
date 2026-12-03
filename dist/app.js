@@ -1149,12 +1149,14 @@ function initPageNavigation(scrollBehavior) {
 
   function update() {
     scheduled = false;
-    const edge = header.getBoundingClientRect().bottom;
+    const view = window.honeysdmViewport;
+    const edge = view?.top ?? header.getBoundingClientRect().bottom;
+    const bottom = view?.bottom ?? innerHeight;
     const formRect = form.getBoundingClientRect();
     if (atForm) {
-      atForm = formRect.top < innerHeight && formRect.bottom > edge + 24;
+      atForm = formRect.top < bottom && formRect.bottom > edge + 24;
     } else {
-      atForm = formRect.top < innerHeight * 0.6 && formRect.bottom > edge + 80;
+      atForm = formRect.top < edge + (bottom - edge) * 0.6 && formRect.bottom > edge + 80;
     }
     const sub = atForm ? '무료 견적 상담' : '허니문 2인 + 웨딩촬영 1회';
     const main = atForm ? '견적을 확인한 뒤 결정하세요' : summary || '정해진 내용만 알려주세요';
@@ -1180,6 +1182,7 @@ function initPageNavigation(scrollBehavior) {
     requestAnimationFrame(update);
   }
   addEventListener('scroll', schedule, {passive: true});
+  addEventListener('honeysdm-viewport', schedule);
   addEventListener('resize', schedule);
   new ResizeObserver(schedule).observe(document.querySelector('main'));
   dockAction.addEventListener('pointerdown', () => { pointerAction = dockAction.dataset.action; });

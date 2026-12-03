@@ -171,10 +171,21 @@ footer.honeys-footer {
 }
 </style>
 <style>
-.jetsetter-embed footer.honeys-footer { display: none; }
+.jetsetter-embed header.section-nav, .jetsetter-embed footer.honeys-footer { display: none; }
 .jetsetter-autoheight body { display: flow-root; padding-bottom: 0; }
 .jetsetter-autoheight .toss-floating-dock.honeys-black-dock {
   position: static; transform: none; margin: 16px auto;
+}
+.jetsetter-viewport body { position: relative; padding-bottom: 110px; }
+.jetsetter-viewport .toss-floating-dock.honeys-black-dock {
+  position: absolute; top: var(--dock-edge); bottom: auto; left: 50%;
+  transform: translate(-50%, -100%); margin: 0;
+}
+.jetsetter-viewport .honeys-black-dock[data-offscreen] { visibility: hidden; }
+@media (max-width: 680px) {
+  .jetsetter-viewport .toss-floating-dock.honeys-black-dock {
+    left: 8px; width: calc(100% - 82px); transform: translateY(-100%);
+  }
 }
 </style>
 <script id="jetsetter-embed-layout">
@@ -188,8 +199,18 @@ footer.honeys-footer {
   }
   let observer;
   window.addEventListener('message', event => {
-    if (event.source !== parent || !hosts.has(event.origin) ||
-        event.data !== 'honeysdm:measure' || !document.body) return;
+    if (event.source !== parent || !hosts.has(event.origin) || !document.body) return;
+    const data = event.data;
+    if (observer && data?.type === 'honeysdm:viewport' &&
+        Number.isFinite(data.top) && Number.isFinite(data.bottom)) {
+      root.classList.add('jetsetter-viewport');
+      root.style.setProperty('--dock-edge', (Math.max(0, data.bottom - 12)) + 'px');
+      document.querySelector('.honeys-black-dock').toggleAttribute('data-offscreen', data.bottom - data.top < 100);
+      window.honeysdmViewport = { top: data.top, bottom: data.bottom };
+      window.dispatchEvent(new Event('honeysdm-viewport'));
+      return;
+    }
+    if (data !== 'honeysdm:measure') return;
     root.classList.add('jetsetter-embed', 'jetsetter-autoheight');
     const report = () => parent.postMessage({
       type: 'honeysdm:height', height: Math.ceil(document.body.getBoundingClientRect().height)
@@ -835,6 +856,6 @@ footer.honeys-footer {
 </div>
 </footer>
 <script src="lead-form.js?v=1" defer></script>
-<script src="app.js?v=studio-styles-20261130" defer></script>
+<script src="app.js?v=jetsetter-viewport-1" defer></script>
 </body>
 </html>
