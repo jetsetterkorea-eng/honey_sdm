@@ -62,13 +62,15 @@ for (const [region, perPerson] of [['시드니', 199], ['코사무이', 169], ['
     }
   });
 }
-test('existing destinations retain their region and hotel starting prices', () => {
+test('destination and hotel choices use the matching two-person starting price', () => {
   for (const [region, hotel, expected] of [
     ['발리', '', 398], ['발리', '풀빌라', 398], ['발리', '물리아', 498],
     ['발리', '아야나', 512], ['발리', '주메이라', 564],
     ['하와이', '', 398], ['하와이', '아웃리거 와이키키 파라다이스', 398],
     ['하와이', '아웃리거 비치콤버', 436],
-    ['몰디브', '', 778], ['몰디브', '벨라사루', 778], ['몰디브', '선시암 올후벨리', 798]
+    ['몰디브', '', 778], ['몰디브', '벨라사루', 778], ['몰디브', '선시암 올후벨리', 798],
+    ['몰디브', '르메르디앙', 923], ['몰디브', '쿠레디바루', 995],
+    ['몰디브', '빌루리프', 1005], ['몰디브', '두짓타니', 1180]
   ]) {
     const quote = normalizeQuote(makeBody({ region, hotel }), policyVersion);
     assert.equal(quote.bundleStart, expected);

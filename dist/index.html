@@ -104,7 +104,7 @@
     img.src='data:image/svg+xml;charset=utf-8,' + encodeURIComponent(wedding ? fallbackByType.wedding : fallbackByType.beach);
   }, true);
 })();
-</script><link rel="stylesheet" href="site.css?v=destinations-20261107"><link rel="stylesheet" href="choices.css?v=studio-filter-colors-20261130"><link rel="stylesheet" href="comparison.css?v=destinations-20261107">
+</script><link rel="stylesheet" href="site.css?v=resorts-20261205"><link rel="stylesheet" href="choices.css?v=studio-filter-colors-20261130"><link rel="stylesheet" href="comparison.css?v=resorts-20261205">
 <style id="honeys-company-footer-styles">
 /* Footer styles stay in this file so index.html can be replaced on its own. */
 footer.honeys-footer {
@@ -174,9 +174,6 @@ footer.honeys-footer {
 .jetsetter-embed header.section-nav, .jetsetter-embed footer.honeys-footer { display: none; }
 body { padding-bottom: 0; }
 .jetsetter-autoheight body { display: flow-root; }
-@media (max-width: 680px) {
-  #consult .contact-channel-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 </style>
 <script id="jetsetter-embed-layout">
 (() => {
@@ -392,8 +389,24 @@ body { padding-bottom: 0; }
 <dt>선시암 올후벨리</dt>
 <dd><span class="price-basis">2인</span><b>798</b>만원~</dd>
 </div>
+<div>
+<dt>르메르디앙</dt>
+<dd><span class="price-basis">2인</span><b>923</b>만원~</dd>
+</div>
+<div>
+<dt>쿠레디바루</dt>
+<dd><span class="price-basis">2인</span><b>995</b>만원~</dd>
+</div>
+<div>
+<dt>빌루리프</dt>
+<dd><span class="price-basis">2인</span><b>1,005</b>만원~</dd>
+</div>
+<div>
+<dt>두짓타니</dt>
+<dd><span class="price-basis">2인</span><b>1,180</b>만원~</dd>
+</div>
 </dl>
-<p>워터빌라 위드풀 · 4박 6일</p>
+<p>벨라사루·선시암 올후벨리 기준 · 워터빌라 위드풀 · 4박 6일</p>
 </div></details>
 </article>
 <article class="destination-choice destination-simple">
@@ -573,6 +586,15 @@ body { padding-bottom: 0; }
 </div>
 <p class="cmp-policy-note">결합 시작가는 웨딩촬영 포함 금액이며, 선택 구성·추가 항목에 따라 최종 금액은 달라집니다.</p>
 <details class="cmp-price-note"><summary>시작가 기준 보기</summary><p>표시된 결합 시작가는 허니문 2인과 국내 웨딩촬영 1회 기준입니다. 시드니·코사무이·모리셔스의 숙소는 상담 시 안내합니다. 개별 계약 총액은 선택한 여행지·숙소의 2인 결합 시작가에서 30만원을 뺀 허니문 금액에 스튜디오 개별 시작가를 더한 비교 금액입니다. 추가 비용은 별도입니다. 출발일·항공·객실·촬영 구성에 따라 달라지며, 선택한 스튜디오의 최종 적용가는 상담에서 확인합니다.</p></details>
+<section class="cmp-savings" id="comparison-savings" aria-labelledby="comparison-savings-title" hidden>
+<h4 id="comparison-savings-title">허니스드메로 계약하면 이렇게 달라져요</h4>
+<dl class="cmp-savings-prices">
+<div><dt>개별 계약</dt><dd id="comparison-savings-separate"></dd></div>
+<div><dt>허니스드메 계약</dt><dd id="comparison-savings-bundle"></dd></div>
+</dl>
+<p class="cmp-savings-amount" id="comparison-savings-amount" hidden></p>
+<p class="cmp-savings-note">※ 표시된 시작가 기준이며, 선택한 허니문 상품과 웨딩촬영 구성에 따라 최종 금액이 달라질 수 있습니다.</p>
+</section>
 </div>
 <div class="comparison-selected-extras" id="comparison-selected-extras" hidden>
 <div class="comparison-extra-heading"><span>선택한 추가 항목 <small id="comparison-extra-count"></small></span><a href="#journey-panel-3">수정</a></div>
@@ -652,6 +674,7 @@ body { padding-bottom: 0; }
 <div aria-label="희망 안내 방식" class="contact-channel-pills" role="radiogroup">
 <label class="channel-pill"><input checked="" name="contactChannel" type="radio" value="문자 일정·견적 안내"/>문자로 일정·견적</label>
 <label class="channel-pill"><input name="contactChannel" type="radio" value="전화 상담"/>전화 상담</label>
+<label class="channel-pill"><input name="contactChannel" type="radio" value="카카오톡 견적서 우선"/>카카오톡 상담</label>
 </div>
 </div>
 <div class="form-two">
@@ -666,8 +689,8 @@ body { padding-bottom: 0; }
 <span class="error" id="phone-error"></span>
 </div>
 </div>
-<details class="optional-fields">
-<summary><span class="q-optional-label">예식일·문의 내용 더하기 <small>선택</small></span><span aria-hidden="true" class="disclosure-icon">+</span></summary>
+<section class="optional-fields" aria-labelledby="quote-optional-title">
+<h3 class="q-optional-label" id="quote-optional-title">예식일·문의 내용 <small>선택</small></h3>
 <p class="q-optional-note">정해진 내용만 입력해 주세요.</p>
 <div class="form-two">
 <div class="field">
@@ -680,7 +703,7 @@ body { padding-bottom: 0; }
 <label for="request">문의 내용</label>
 <textarea id="request" maxlength="1000" name="request" placeholder="출발 시기나 원하는 숙소 등 궁금한 내용을 남겨주세요." rows="3"></textarea>
 </div>
-</details>
+</section>
 <div class="q-submit-area">
 <div id="quote-privacy" class="quote-privacy" hidden>
 <label class="quote-privacy-check"><input id="quote-consent" type="checkbox"/> <span>개인정보 수집·이용에 동의합니다. <b>(필수)</b></span></label>
@@ -824,6 +847,6 @@ body { padding-bottom: 0; }
 </div>
 </footer>
 <script src="lead-form.js?v=1" defer></script>
-<script src="app.js?v=inline-consult-1" defer></script>
+<script src="app.js?v=resorts-20261205" defer></script>
 </body>
 </html>

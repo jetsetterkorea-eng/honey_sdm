@@ -844,7 +844,7 @@ details[open] > summary .disclosure-icon {
 
 .contact-channel-pills {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 14px;
 }
@@ -926,23 +926,15 @@ details[open] > summary .disclosure-icon {
 
 .optional-fields {
   margin: 8px 0 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.optional-fields summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 14px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.q-optional-label {
+  margin: 0 0 10px;
   font-size: 13px;
   font-weight: var(--weight-semibold);
-}
-
-.optional-fields summary::-webkit-details-marker {
-  display: none;
 }
 
 .q-optional-label small {

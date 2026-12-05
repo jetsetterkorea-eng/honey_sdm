@@ -3,7 +3,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {dirname, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {DESTINATIONS} from '../lib/quote-schema.mjs';
+import {CHANNELS, DESTINATIONS} from '../lib/quote-schema.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -48,6 +48,7 @@ assert.deepEqual(regionPricing, Object.fromEntries(Object.entries(DESTINATIONS).
 }])), 'Frontend and server destination prices/default hotels differ');
 assert.deepEqual([...regionChoices].sort(), [...destinationNames, '아직 미정'].sort(), 'Calculator destination choices differ from server');
 assert.deepEqual(radioValues('comparison-region').sort(), destinationNames, 'Comparison destination choices differ from server');
+assert.deepEqual(radioValues('contactChannel').sort(), [...CHANNELS].sort(), 'Consultation channels differ from server');
 const quoteSelect = html.match(/<select\b[^>]*\bid="quote-region-select"[^>]*>([\s\S]*?)<\/select>/);
 assert.ok(quoteSelect, 'Missing consultation destination select');
 const quoteRegions = [...quoteSelect[1].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/g)].map(([, attributes, label]) => attributes.match(/\bvalue="([^"]*)"/)?.[1] ?? label.trim());
@@ -73,6 +74,10 @@ for (const [region, data] of Object.entries(DESTINATIONS)) {
   }
   if (data.defaultHotel || Object.keys(data.hotels).length === 0) {
     assert.doesNotMatch(card, /<details\b|class="[^"]*\bdestination-hotels\b/, `Region-only destination must not offer hotel choices: ${region}`);
+  } else {
+    const hotels = [...card.matchAll(/<dt>([^<]+)<\/dt>\s*<dd><span class="price-basis">2인<\/span><b>([\d,]+)<\/b>/g)]
+      .map(([, hotel, price]) => [hotel, Number(price.replaceAll(',', ''))]);
+    assert.deepEqual(hotels, Object.entries(data.hotels), `Displayed two-person hotel prices differ from server: ${region}`);
   }
 }
 const structuredData = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([, json]) => {
@@ -102,7 +107,7 @@ for (const [, key] of app.matchAll(/sessionStorage\.setItem\('([^']+)'/g)) asser
 assert.match(html, /입력 정보는 저장·전송되지 않으며 상담은 접수되지 않습니다/, 'Preview notice must appear before submission');
 assert.match(html, /<form[^>]+id="consult-form"[^>]+novalidate/, 'Expected preview form');
 assert.match(html, /<form\b(?=[^>]*id="consult-form")(?=[^>]*method="dialog")[^>]*>/, 'Preview must never send contact fields via native form navigation');
-// v90 explicitly authorizes sourced individual studio starts; inferred discounts remain excluded.
+// Check the sourced studio starts and preserve the published extra price ranges.
 const source = JSON.parse(readFileSync(resolve(root, 'docs/studio-source.json'), 'utf8'));
 const catalog = JSON.parse(app.match(/const STUDIO_CATALOG = (\{[\s\S]*?\n\});/)[1]);
 const studioFilters = [...html.matchAll(/<button[^>]*data-studio-style="([^"]+)"[^>]*>/g)].map(([, style]) => style);
@@ -131,7 +136,7 @@ assert.deepEqual(extras.sort(byLabel), source.extras.map(({label, priceText}) =>
 assert.match(html, /id="journey-panel-3"/, 'Additional choices belong in calculator step 04');
 assert.doesNotMatch(html, /id="interactive-cost-list"/, 'Do not duplicate the additional item picker');
 assert.doesNotMatch(app, /totalStandalone|extraSum|estimatedRealTotal|standalone:\s*\d/, 'Inferred pricing must not ship');
-assert.doesNotMatch(html, /data-extra-min|comparison-difference|live-calc-standalone/, 'Review requests must not be priced automatically');
+assert.doesNotMatch(html, /data-extra-min|live-calc-standalone/, 'Review requests must not be priced automatically');
 assert.match(app, /const selectedExtras = new Set\(\)/, 'Extras must be selected independently');
 const syntax = spawnSync(process.execPath, ['--check', resolve(dist, 'app.js')], {encoding: 'utf8'});
 assert.equal(syntax.status, 0, syntax.stderr);

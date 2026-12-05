@@ -386,7 +386,7 @@
             if (!card) return;
             const radio = card.querySelector('input[name="journey-region"]');
             if (!radio) return;
-            const couplePrice = Number(price);
+            const couplePrice = Number(price.replaceAll(',', ''));
             selectDestination(radio.value, {
               region: radio.value,
               name,
@@ -744,15 +744,28 @@
             }
           }
           const individualTrip = hasRegion ? bundleStart - 30 : null;
-          document.getElementById('individual-trip').textContent = hasRegion ? '2인 ' + individualTrip + '만원부터' : '여행지 선택 전';
-          document.getElementById('individual-total').textContent = hasRegion && studioPricing
-            ? (individualTrip + studioPricing.start).toLocaleString('ko-KR') + '만원부터'
-            : hasStudio ? '촬영가 상담 후 안내' : '스튜디오 선택 시 확인';
+          const individualStart = hasRegion && studioPricing ? individualTrip + studioPricing.start : null;
+          const individualStartText = individualStart === null ? '' : individualStart.toLocaleString('ko-KR') + '만원부터';
+          const bundleAmount = bundleStart?.toLocaleString('ko-KR');
+          document.getElementById('individual-trip').textContent = hasRegion
+            ? '2인 ' + individualTrip.toLocaleString('ko-KR') + '만원부터' : '여행지 선택 전';
+          document.getElementById('individual-total').textContent = individualStartText
+            || (hasStudio ? '촬영가 상담 후 안내' : '스튜디오 선택 시 확인');
           renderStudioRate('comparison-studio-start');
           document.getElementById('live-studio-start-row').hidden = !studioPricing;
           renderStudioRate('live-studio-start');
           document.getElementById('comparison-bundle').innerHTML = hasRegion
-            ? '<strong>' + bundleStart + '</strong>만원<small>부터</small>' : '여행지 선택 전';
+            ? '<strong>' + bundleAmount + '</strong><wbr><span>만원<small>부터</small></span>' : '여행지 선택 전';
+
+          document.getElementById('comparison-savings').hidden = individualStart === null;
+          if (individualStart !== null) {
+            document.getElementById('comparison-savings-separate').textContent = individualStartText;
+            document.getElementById('comparison-savings-bundle').textContent = bundleAmount + '만원부터';
+            const difference = individualStart - bundleStart;
+            const savings = document.getElementById('comparison-savings-amount');
+            savings.hidden = difference <= 0;
+            savings.textContent = savings.hidden ? '' : '약 ' + difference.toLocaleString('ko-KR') + '만원 절약!';
+          }
 
           // Addon preferences carry the source price range; bundled charges are not counted twice.
           const extraNames = Array.from(selectedExtras);
@@ -799,7 +812,7 @@
             liveExtraNames.append(li);
           });
           const liveTotal = document.getElementById('live-calc-total');
-          liveTotal.textContent = hasRegion ? String(bundleStart) : '여행지 선택 전';
+          liveTotal.textContent = bundleAmount ?? '여행지 선택 전';
           liveTotal.classList.toggle('is-empty', !hasRegion);
           document.getElementById('live-calc-unit').hidden = !hasRegion;
           const receiptCta = document.querySelector('.calc-receipt-cta');

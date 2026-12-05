@@ -195,13 +195,22 @@
 .cmp-method-total > span { color: var(--ink-500); font-size: 12px; line-height: 1.5; }
 .cmp-method-total p { margin: 0; }
 .cmp-separate-total { color: var(--ink-700); font-size: 20px; font-weight: 600; line-height: 1.4; }
-#comparison .cmp-method-total #comparison-bundle { color: var(--primary); font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+#comparison .cmp-method-total #comparison-bundle { color: var(--primary); font-size: 15px; font-weight: 600; line-height: 1.2; }
+#comparison .cmp-method-total #comparison-bundle > span { white-space: nowrap; }
 #comparison .cmp-method-total #comparison-bundle strong { font-size: 36px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
 #comparison .cmp-method-total #comparison-bundle small { margin-left: 2px; font-size: 12px; font-weight: 400; }
 .cmp-policy-note { margin-top: 16px; color: var(--ink-700); font-size: 14px; line-height: 1.7; }
 .cmp-price-note { margin-top: 12px; font-size: 14px; color: var(--ink-700); line-height: 1.7; }
 .cmp-price-note summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
 .cmp-price-note p { padding-top: 10px; }
+.cmp-savings { margin-top: 16px; padding: 20px; border-radius: 12px; background: #edf4ff; }
+.cmp-savings h4 { margin: 0 0 14px; color: var(--ink-900); font-size: 18px; line-height: 1.45; word-break: keep-all; }
+.cmp-savings-prices { display: grid; gap: 8px; margin: 0; }
+.cmp-savings-prices > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14px; }
+.cmp-savings-prices dt { color: var(--ink-700); }
+.cmp-savings-prices dd { margin: 0; color: var(--ink-900); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-savings-amount { margin: 16px 0 0; color: var(--primary); font-size: 24px; font-weight: 700; line-height: 1.4; }
+.cmp-savings-note { margin: 8px 0 0; color: var(--ink-700); font-size: 13px; line-height: 1.6; word-break: keep-all; }
 #comparison .comparison-selected-extras { margin: 0 28px 24px; padding: 18px 20px; background: #f0f5ff; border: 0; border-radius: 8px; }
 #comparison :is(button,select,summary):focus-visible, .journey-start-guide summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 #comparison #comparison-extra-items { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0; list-style: none; }
